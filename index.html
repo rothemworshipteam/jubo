@@ -63,6 +63,16 @@ body{margin:0;background:var(--ui-bg);color:var(--ui-ink);font:14px/1.5 'Noto Sa
 .hint{font-size:12px;color:var(--ui-mute);margin:6px 0 0}
 .up{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .up img{height:44px;border:1px solid var(--ui-line);border-radius:6px;background:#fff}
+.bsec{border:1px solid var(--ui-line);border-radius:10px;padding:10px;margin:10px 0}
+.bhead{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.bhead .bh{flex:1;min-width:0;font:inherit;font-weight:800;color:var(--ui-acc);background:var(--ui-field);border:1px solid var(--ui-line);border-radius:8px;padding:7px 10px}
+.ptab{display:grid;gap:4px;margin-bottom:8px;align-items:center}.ptab input{min-width:0;font:inherit;font-size:13px;background:var(--ui-field);border:1px solid var(--ui-line);border-radius:6px;padding:6px 7px;color:var(--ui-ink)}.ptab .pthp{font-size:12px;font-weight:800;color:var(--ui-acc);text-align:center}.ptab .psel{min-width:0;font:inherit;font-size:12px;background:var(--ui-field);border:1px solid var(--ui-line);border-radius:6px;padding:6px 2px;color:var(--ui-ink)}.ptab .pdis{opacity:.55;font-weight:700}
+.ptab .pth{font-weight:800;color:var(--ui-acc)}.ptab .btn{padding:4px 0}
+.bbrk{display:flex;gap:8px;align-items:center;margin:-2px 0 8px;font-size:13px;color:var(--ui-ink)}.bbrk label{display:flex;gap:5px;align-items:center;white-space:nowrap}.bbrk .bpt{flex:1;min-width:0;font:inherit;background:var(--ui-field);border:1px solid var(--ui-line);border-radius:8px;padding:6px 9px;color:var(--ui-ink)}
+.brow{display:flex;gap:6px;align-items:flex-start;margin-bottom:6px}
+.brow .bk{width:96px;flex:none;font:inherit;font-weight:700;color:var(--ui-ink);background:var(--ui-field);border:1px solid var(--ui-line);border-radius:8px;padding:7px 8px}
+.brow .bv{flex:1;min-width:0;font:inherit;color:var(--ui-ink);background:var(--ui-field);border:1px solid var(--ui-line);border-radius:8px;padding:7px 10px;resize:vertical;min-height:36px}
+.brow .btn{padding:6px 9px}
 .news-row{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}
 .news-row textarea{flex:1;min-width:0;font:inherit;color:var(--ui-ink);background:var(--ui-field);border:1px solid var(--ui-line);border-radius:8px;padding:8px 10px;resize:vertical}
 .news-row .nbtn{display:flex;flex-direction:column;gap:6px}
@@ -140,11 +150,29 @@ const LORD = '하늘에 계신 우리 아버지,\n아버지의 이름을 거룩�
 
 const BIBLE_SAMPLE = '5. 다음날 일어난 일이다. 백성의 지도자들과 원로들과 율법학자들이 예루살렘에 모였다.\n6. 또 대제사장 한나스와 가야바와 요한과 알렉산더와 그 밖의 대제사장 집안 출신 사람들도 모두 함께했다.\n7. 그들은 베드로와 요한을 한가운데 세우고 물어보았다. “무슨 능력, 무슨 이름으로 당신들이 이 일을 했소? 당신들이 말이오.”\n8. 그때에 베드로가 성령으로 가득 차서 그들한테 말했다. “백성의 지도자님들과 원로님들!\n9. 우리가, 오늘 심문을 받는 것은 무엇 때문입니까? 아픈 사람에게 해 준 좋은 일에 대해서 이 사람이 누구 덕에 구원받았는가 하는 일 때문입니까?\n10. 그렇다면 여러분 모두와 온 이스라엘 백성은 아셔야 합니다. 나사렛 사람 예수 그리스도의 이름을 힘입어 된 일입니다. 여러분은 그분을 십자가에 매달았습니다. 그런데 하나님은 그분을 죽은 사람들 가운데서 일으켜 살리셨습니다. 그분 덕분에 이 사람이 여러분 앞에 건강한 모습으로 서 있습니다.\n11. 이 예수님이 그 돌입니다.\n‘집 짓는 사람들인 여러분에게 아무것도 아니라고 여겨졌으나\n모퉁이의 머릿돌이 된 그 돌’입니다.\n12. 다른 누구 안에도 구원이 없습니다. 하늘 아래에 다른 이름을 사람들 가운데 주신 일이 없습니다. 그 이름으로 우리가 구원받아야 할 다른 이름을요.”';
 
+const BOARD_DEFAULT = ()=>({on:true, title:'출석 · 예물', secs:[
+  {h:'지난주 출석', rows:[{k:'00조',v:''},{k:'00조',v:''}]},
+  {h:'향기로운 예물', rows:[{k:'약정헌금',v:''},{k:'주일헌금',v:''},{k:'감사헌금',v:''}]},
+  SUPPORT_SEC(),
+  {h:'섬기는 이들', rows:[{k:'운영위원회',v:''},{k:'조장',v:''},{k:'다빛찬양대',v:''},{k:'라온워십',v:''},{k:'예배지원팀',v:''}]}
+], v:4});
+const SUPPORT_SEC = ()=>({h:'우리가 후원하는 곳들', brk:true, pt:'후원 · 섬김', rows:[{k:'',v:'뉴스앤조이 · 띵동 · 친구사이 · 큐앤에이 · 한국다양성연구소'}]});
+const NEXT_DEFAULT = ()=>({on:true, h:'다음주 예배 안내', rows:[{k:'예배',v:'주일예배'},{k:'사회',v:''},{k:'기도',v:''},{k:'설교',v:''}]});
+const sundaysOf = (date)=>{ const d=new Date((date||S.date||'')+'T00:00:00'); if(isNaN(d)) return []; const y=d.getFullYear(), m=d.getMonth(), out=[];
+  for(let x=new Date(y,m,1); x.getMonth()===m; x.setDate(x.getDate()+1)) if(x.getDay()===0) out.push(`${m+1}/${x.getDate()}`); return out; };
+const nextSunday = (date)=>{ const d=new Date((date||S.date||'')+'T00:00:00'); if(isNaN(d)) return ''; d.setDate(d.getDate()+7); return `${d.getMonth()+1}/${d.getDate()}`; };
+const PLAN_DEFAULT = (date)=>({type:'table', on:true, h:'다음주 예배 안내', cols:['사회','대표기도','설교'], rows:[{c:['','',''], kind:''}], v:3});
+const ROW_KINDS = {praise:'찬양예배', scatter:'흩어지는 예배'};
+const MONTH_BOXES = ()=>[
+  {on:true, h:'{월} 예배위원', rows:[{k:'사회',v:''},{k:'대표기도',v:''},{k:'성경봉독',v:''},{k:'헌금위원',v:''}]},
+  {on:true, h:'{월} 생일자', rows:[{k:'',v:''}]}
+];
+const boxTitle = t => (t||'').replace(/\{월\}/g, ((+(S.date||'').slice(5,7))||'이달')+'월');
 function defaults(){
   const d = {
     season:'epiphany', date:'2027-01-31', label:'주현절 후 넷째 주일', seasonName:'주현절',
     time:'오전 11시', place:'YNA 라운지', placeSub:'(와우산로 65 5층)',
-    bibleRef:'사도행전 4:5-12', bible:BIBLE_SAMPLE, lastAll:true,
+    bibleRef:'사도행전 4:5-12', bibleVer:'', bible:BIBLE_SAMPLE, lastAll:true,
     news:['만나의 날입니다. 조별 식사가 진행됩니다.','1월 생일자 00, 00, 00의 생일을 축하합니다.'],
     items:[
       {id:'calling', label:'예배의 부름', on:true, who:'사회자', text:'하나님은 영이십니다.\n그러므로 하나님께 예배를 드리는 사람은\n영과 진리로 예배를 드려야 합니다.'},
@@ -163,6 +191,8 @@ function defaults(){
     ]
   };
   const off = d.items.find(x=>x.id==='offering');
+  d.board = BOARD_DEFAULT();
+  d.nboxes = [PLAN_DEFAULT(d.date), ...MONTH_BOXES()];
   d.mode = 'sunday';
   d.pitems = [
     {id:'creed', label:'신앙고백', on:true, who:'다 같이', text:CREED},
@@ -181,6 +211,34 @@ let S = defaults();
 try{ const raw=localStorage.getItem(KEY); if(raw){ const o=JSON.parse(raw); if(o&&o.items&&o.season&&THEMES[o.season]) S=Object.assign(defaults(),o); } }catch(e){}
 const IMG = {hymn:null, sac:null, offer:null};   // 업로드한 악보 (저장하지 않음)
 /* 예전에 저장한 찬양예배 순서에 소식이 없으면 축도 다음에 넣습니다 */
+if(!S.board || !Array.isArray(S.board.secs)) S.board = BOARD_DEFAULT();
+if(!(S.board.v>=3)){
+  const k=S.board.secs.findIndex(s=>s.h==='다음주 예배 안내');
+  if(k>=0){ const s=S.board.secs.splice(k,1)[0]; S.next={on:true,h:s.h,rows:s.rows}; }
+  if(!S.board.secs.some(s=>s.h==='후원단체')) S.board.secs.push(SUPPORT_SEC());
+  S.board.v=3;
+}
+if(!(S.board.v>=4)){
+  const B=S.board, si=B.secs.findIndex(s=>s.h==='후원단체'||s.h==='우리가 후원하는 곳들');
+  let sup = si>=0 ? B.secs.splice(si,1)[0] : SUPPORT_SEC();
+  sup.h='우리가 후원하는 곳들'; sup.brk=true; sup.pt=sup.pt||'후원 · 섬김';
+  const vi=B.secs.findIndex(s=>s.h==='섬기는 이들');
+  if(vi>=0) B.secs.splice(vi,0,sup); else B.secs.push(sup);
+  if(B.title==='출석 · 헌금 · 섬김') B.title='출석 · 예물';
+  B.v=4;
+}
+if(S.next && Array.isArray(S.next.rows)) S.nboxes = [...MONTH_BOXES()];
+else if(!Array.isArray(S.nboxes)) S.nboxes = [PLAN_DEFAULT(), ...MONTH_BOXES()];
+/* 표 줄을 객체로 바꿈 (찬양예배 표시용) */
+S.nboxes.forEach(b=>{ if(b.type==='table') b.rows=b.rows.map(r=>{ r=Array.isArray(r)?{c:r}:r; if(r.kind===undefined) r.kind=r.praise?'praise':''; delete r.praise; return r; }); });
+/* 다음주 예배 안내에서 날짜 칸 빼기 */
+const tStart = bx => bx.cols && bx.cols[0]==='날짜' ? 1 : 0;
+/* 이달 예배 안내 → 다음주 예배 안내(표 한 줄)로 바꿈 */
+S.nboxes.forEach(b=>{ if(b.type==='table' && !(b.v>=2)){ const nd=nextSunday(); const hit=(b.rows||[]).find(r=>r.c[0]===nd); b.h='다음주 예배 안내'; b.rows=[hit||{c:[nd,'','',''],kind:''}]; b.v=2; }
+  if(b.type==='table' && b.v===2 && b.cols[0]==='날짜'){ b.cols=b.cols.slice(1); b.rows.forEach(r=>r.c=r.c.slice(1)); b.v=3; } });
+/* 다음주 예배 안내 → 이달 예배 안내(표)로 바꿈 */
+{ const k=S.nboxes.findIndex(b=>b.h==='다음주 예배 안내' && b.type!=='table'); if(k>=0) S.nboxes.splice(k,1); if(!S.nboxes.some(b=>b.type==='table')) S.nboxes.unshift(PLAN_DEFAULT()); }
+delete S.next;
 if(S.pitems && !S.pitems.some(i=>i.id==='sending')){ const sd=defaults().pitems.find(i=>i.id==='sending'); const k=S.pitems.findIndex(i=>i.id==='news'); S.pitems.splice(k<0?S.pitems.length:k+1,0,sd); }
 if(S.pitems && !S.pitems.some(i=>i.id==='news')){ const k=S.pitems.findIndex(i=>i.id==='benediction'); S.pitems.splice(k<0?S.pitems.length:k+1,0,{id:'news', label:'소식', on:true, who:'사회자'}); }
 const SAVE = ()=>{ if(window.__AUDMODE) return; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
@@ -233,7 +291,7 @@ function pageCss(t){ return sc(`
 .say.all{font-weight:800;color:#1c1c1c}
 .say.dir{font-size:calc(var(--fs)*.8);color:#8a8f96;font-weight:500;line-height:1.55}
 .dirline{text-align:center;font-size:14pt;color:#8a8f96;margin:18pt 20pt 0;line-height:1.6}
-.bible .v{font-size:var(--fs);line-height:1.9;margin-bottom:calc(var(--fs)*.95);word-break:keep-all}
+.bible .v{font-size:var(--fs);line-height:1.72;margin-bottom:calc(var(--fs)*.75);word-break:keep-all}
 .bible .v.L{font-weight:500;color:#333}
 .bible .v.B{font-weight:800;color:#1c1c1c}
 .bible{left:84pt;right:84pt}
@@ -260,10 +318,11 @@ function scoreImg(key, top, maxH, maxW, label){
 function cover(){
   const t=theme();
   return `<div class="page">
-<div class="center" style="top:36pt;text-align:right;padding-right:62pt;font-size:19pt;font-weight:500;letter-spacing:.02em">온전한 사랑으로 경계를 녹이는 교회</div>
-<div style="position:absolute;left:0;top:88pt">${artSvg()}</div>
+<div class="center" style="top:24pt;text-align:right;padding-right:62pt;font-size:19pt;font-weight:700;color:#222;letter-spacing:.02em">하나님의 시간을 사는 퀴어 그리스도인</div>
+<div class="center" style="top:54pt;text-align:right;padding-right:62pt;font-size:15pt;font-weight:400;color:#555;letter-spacing:.02em">온전한 사랑으로 경계를 녹이는 교회</div>
+<div style="position:absolute;left:0;top:92pt">${artSvg()}</div>
 <div style="position:absolute;left:0;top:622pt;width:768pt;height:388pt;display:flex;align-items:center">
-  <img src="${LOGO}" style="margin-left:34pt;width:490pt;flex:none"/>
+  <img src="${LOGO}" style="margin-left:40pt;width:430pt;flex:none"/>
   <div style="flex:1"></div>
   <div style="width:232pt;flex:none">
     <div style="padding-left:6pt;font-size:19pt;font-weight:700;letter-spacing:.01em;color:${t.accent};white-space:nowrap;line-height:1.3">${esc(S.label)}</div>${S.special?`<div style="padding-left:6pt;margin-top:6pt;font-size:16pt;font-weight:700;color:${t.deep};line-height:1.35;word-break:keep-all">${esc(S.special)}</div>`:''}
@@ -271,10 +330,11 @@ function cover(){
     <div style="padding-left:6pt;font-size:15.5pt;line-height:1.7;font-weight:500">
       <div style="display:flex"><span style="width:52pt;font-weight:500">날짜:</span><span>${esc(dateStr())}</span></div>
       <div style="display:flex"><span style="width:52pt;font-weight:500">시간:</span><span>${esc(S.time)}</span></div>
-      <div style="display:flex"><span style="width:52pt;font-weight:500">장소:</span><span>${esc(S.place)}${S.placeSub?`<br><span style="font-size:12.5pt;font-weight:500;color:#666">${esc(S.placeSub)}</span>`:''}</span></div>
+      <div style="display:flex"><span style="width:52pt;font-weight:500">장소:</span><span>${esc(S.place)}${S.placeSub?`<span style="display:block;margin-top:-1pt;line-height:1.2;font-size:12.5pt;font-weight:500;color:#666">${esc(S.placeSub)}</span>`:''}</span></div>
     </div>
   </div>
 </div>
+<div style="position:absolute;left:44pt;bottom:24pt;font-size:9.5pt;font-weight:400;color:#9a9a9a;letter-spacing:.04em">Original design by 주스</div>
 <div style="position:absolute;left:0;right:0;bottom:0;height:14pt;background:${t.accent}"></div>
 </div>`;
 }
@@ -297,8 +357,8 @@ function orderPage(){
     return `<div class="row" style="${st}"><div class="l">${spread(i.label)}</div><div class="m" style="line-height:1.55">${mid(i)}</div><div class="r">${esc(i.who||'')}</div></div>`;
   }).join('');
   return P('예배순서', `<div style="position:absolute;left:66pt;right:66pt;top:215pt">${rows}</div>
-<div class="center" style="top:858pt;font-size:20pt;color:${theme().accent}">*</div>
-<div class="center light" style="top:892pt;font-size:17pt">예배시작 전 휴대폰을 무음으로 바꿔주시기 바랍니다.</div>`);
+<div class="center" style="top:858pt;font-size:21pt;color:${theme().accent}">*</div>
+<div class="center light" style="top:892pt;font-size:18pt">예배시작 전 휴대폰을 무음으로 바꿔주시기 바랍니다.</div>`);
 }
 
 /* ---------------- 측정 / 맞춤 ---------------- */
@@ -317,31 +377,30 @@ function fitFs(build, start, min=12){
 }
 
 /* ---------------- 각 항목 페이지 ---------------- */
+const refStr = ()=> (S.bibleRef||'') + ((S.bibleVer||'').trim() ? ` (${S.bibleVer.trim()})` : '');
 function callingPages(it){
-  const b = fs=>P('예배의부름', `${it.who?`<div class="sub" style="top:300pt;font-size:18pt">${esc(it.who)}</div>`:''}<div class="center light fitbox" style="top:420pt;--fs:${fs}pt;line-height:2.05">${nl(it.text)}</div>`);
-  return [b(fitFs(b, 28*F))];
+  const b = fs=>P('예배의부름', `${it.who?`<div class="sub" style="top:178pt">${esc(it.who)}</div>`:''}<div class="center light fitbox" style="top:280pt;--fs:${fs}pt;line-height:2.05">${nl(it.text)}</div>`);
+  return [b(fitFs(b, 28*F+1))];
 }
 function creedPages(it){
-  const b = fs=>P('신앙고백', `${it.who?`<div class="sub" style="top:178pt">${esc(it.who)}</div>`:''}<div class="center light fitbox" style="top:236pt;--fs:${fs}pt;line-height:1.7">${nl(it.text)}</div>`);
-  return [b(fitFs(b, 18.5*F))];
+  const b = fs=>P('신앙고백', `${it.who?`<div class="sub" style="top:178pt">${esc(it.who)}</div>`:''}<div class="center light fitbox" style="top:262pt;--fs:${fs}pt;line-height:1.55">${nl(it.text)}</div>`);
+  return [b(fitFs(b, 18.5*F+1))];
 }
 function hymnPages(it){
-  return [P('찬송', `${it.who?`<div class="sub" style="top:158pt;font-size:17pt">${esc(it.who)}</div>`:''}
-<div class="center" style="top:200pt;font-size:19pt;font-weight:500">${esc(it.title||'')}</div>
-${scoreImg('hymn',256,660,694,'악보 이미지를 올려 주세요')}`)];
+  return [P('찬송', `${it.who?`<div class="sub" style="top:158pt;font-size:18pt">${esc(it.who)}</div>`:''}
+${scoreImg('hymn',238,650,694,'악보 이미지를 올려 주세요')}`)];
 }
 function songsPages(it){
   const L=(it.songs||[]);
-  return L.map((sg,i)=>P('찬양', `${it.who?`<div class="sub" style="top:158pt;font-size:17pt">${esc(it.who)}</div>`:''}
-<div class="center" style="top:200pt;font-size:19pt;font-weight:500">${L.length>1?`${i+1}. `:''}${esc(sg.title||'')}</div>
-${scoreImg('song_'+sg.sid,256,660,694,'악보 이미지를 올려 주세요')}`));
+  return L.map((sg,i)=>P('찬양', `${it.who?`<div class="sub" style="top:158pt;font-size:18pt">${esc(it.who)}</div>`:''}
+${scoreImg('song_'+sg.sid,238,650,694,'악보 이미지를 올려 주세요')}`));
 }
 function prayerPages(it){
-  return [P('대표기도', `<div class="center" style="top:520pt;font-size:44pt;font-weight:700;line-height:1.3">${esc(it.who||'')}</div>`)];
+  return [P('대표기도', `<div class="center" style="top:400pt;font-size:44pt;font-weight:700;line-height:1.3">${esc(it.who||'')}</div>`)];
 }
 function commonPages(it){
-  const b = fs=>P('공동기도', `${it.who?`<div class="sub" style="top:200pt">${esc(it.who)}</div>`:''}${it.source?`<div class="center" style="top:282pt;font-size:14pt;font-weight:500;letter-spacing:.08em">${esc(it.source)}</div>`:''}<div class="center light fitbox" style="top:332pt;--fs:${fs}pt;line-height:1.85;padding:0 84pt">${nl(it.text)}</div>`);
-  return [b(fitFs(b, 20*F))];
+  const b = fs=>P('공동기도', `${it.who?`<div class="sub" style="top:200pt">${esc(it.who)}</div>`:''}${it.source?`<div class="center" style="top:282pt;font-size:15pt;font-weight:500;letter-spacing:.08em">${esc(it.source)}</div>`:''}<div class="center light fitbox" style="top:332pt;--fs:${fs}pt;line-height:1.85;padding:0 84pt">${nl(it.text)}</div>`);
+  return [b(fitFs(b, 20*F+1))];
 }
 function parseVerses(){
   const lines = (S.bible||'').split('\n').map(l=>l.replace(/\s+$/,'')).filter(l=>l.trim()!=='');
@@ -359,8 +418,8 @@ function parseVerses(){
 }
 const vHtml = v => `${v.all?'<div class="v B" style="margin-bottom:6pt">(다같이)</div>':''}<div class="v ${v.kind}">${v.n!=null?`<span class="n">${v.n}.</span> `:''}${v.html}</div>`;
 function readingPages(it){
-  const head = `<div class="center light" style="top:196pt;font-size:14.5pt;color:#444">${S.readMode==='all'?'<b style="font-weight:700">모든 구절을 다 같이 읽습니다.</b>':'일반 글씨는 사회자, <b style="font-weight:700">굵은 글씨는 회중이 읽습니다.</b>'}</div>
-<div style="position:absolute;left:66pt;right:66pt;top:256pt;display:flex;align-items:center;gap:12pt"><div style="flex:1;height:1.3pt;background:#222"></div><div style="width:10pt;height:10pt;border-radius:50%;background:var(--accent)"></div><div style="font-size:20pt;font-weight:500">${esc(S.bibleRef||'')}</div><div style="width:10pt;height:10pt;border-radius:50%;background:var(--accent)"></div><div style="flex:1;height:1.3pt;background:#222"></div></div>`;
+  const head = `<div class="center light" style="top:196pt;font-size:15.5pt;color:#444">${S.readMode==='all'?'<b style="font-weight:700">모든 구절을 다 같이 읽습니다.</b>':'일반 글씨는 사회자, <b style="font-weight:700">굵은 글씨는 회중이 읽습니다.</b>'}</div>
+<div style="position:absolute;left:66pt;right:66pt;top:256pt;display:flex;align-items:center;gap:12pt"><div style="flex:1;height:1.3pt;background:#222"></div><div style="width:10pt;height:10pt;border-radius:50%;background:var(--accent)"></div><div style="font-size:21pt;font-weight:500">${esc(refStr())}</div><div style="width:10pt;height:10pt;border-radius:50%;background:var(--accent)"></div><div style="flex:1;height:1.3pt;background:#222"></div></div>`;
   const vs = parseVerses();
   const paginate = BFS=>{
     const mk = (arr, first)=>P('성경봉독', (first?head:'') + `<div class="dl bible" style="top:${first?322:188}pt;--fs:${BFS}pt">${arr.map(vHtml).join('')}</div>`);
@@ -373,20 +432,14 @@ function readingPages(it){
     out.push(mk(cur,first));
     return out;
   };
-  // 쪽 수가 가장 적게 나오는 범위에서 가장 큰 글씨를 고릅니다
-  let best=null;
-  for(let fs=24.4; fs>=22; fs-=0.4){
-    const r=paginate(fs);
-    if(!best || r.length<best.length) best=r;
-    if(best.length===1) break;
-  }
-  return best;
+  // 글씨 크기는 고정, 본문이 길면 쪽이 늘어납니다
+  return paginate(25.6);
 }
 function praisePages(it){
-  return [P('찬양', `${it.who?`<div class="sub" style="top:440pt;font-size:21pt">${esc(it.who)}</div>`:''}<div class="center" style="top:560pt;font-size:44pt;font-weight:700;line-height:1.3;padding:0 70pt;word-break:keep-all">${esc(it.title||'')}</div>`)];
+  return [P('찬양', `${it.who?`<div class="sub" style="top:330pt;font-size:22pt">${esc(it.who)}</div>`:''}<div class="center" style="top:450pt;font-size:44pt;font-weight:700;line-height:1.3;padding:0 70pt;word-break:keep-all">${esc(it.title||'')}</div>`)];
 }
 function sermonPages(it){
-  return [P('설교', `${it.who?`<div class="sub" style="top:440pt;font-size:21pt">${esc(it.who)}</div>`:''}<div class="center" style="top:548pt;font-size:44pt;font-weight:700;line-height:1.4;padding:0 70pt;word-break:keep-all">${esc(it.title||'')}</div><div class="center light" style="top:700pt;font-size:17pt;color:#888">${esc(S.bibleRef||'')}</div>`)];
+  return [P('설교', `${it.who?`<div class="sub" style="top:330pt;font-size:22pt">${esc(it.who)}</div>`:''}<div class="center" style="top:438pt;font-size:44pt;font-weight:700;line-height:1.4;padding:0 70pt;word-break:keep-all">${esc(it.title||'')}</div><div class="center light" style="top:590pt;font-size:18pt;color:#888">${esc(refStr())}</div>`)];
 }
 
 /* 성찬 */
@@ -419,52 +472,96 @@ function sacPages(it, fs){
   });
 }
 function sacramentPages(it){
-  let fs=17.5*F;
+  let fs=17.5*F+1;
   const over = f=>sacPages(it,f).some(h=>bottomOf(h)>LIMIT);
   while(fs>12 && over(fs)) fs-=0.25;
   return sacPages(it,fs);
 }
 
+const OFFER_PRAYER = '주님, 이 예물을 드린 이들을 기억하소서.\n이 예물이 향하는 이들과\n이 예물을 드릴 수 있도록 도운 이들을 기억하소서.\n주님의 교회에서 선을 행하는 이들과\n가난한 이들을 기억하는 이들을 기억하소서.\n땅의 것 대신 하늘의 것을,\n일시적인 것 대신 영원한 것을,\n썩어질 것 대신 썩지 않을 것을 주소서.\n아멘.';
+const OFFER_PRAYER_SRC = '성 바실리우스 성찬예전 중 봉헌자들을 위한 기도 발췌·의역';
+const opText = it => it.opText ?? OFFER_PRAYER, opSrc = it => it.opSrc ?? OFFER_PRAYER_SRC;
+function offerPrayerPage(it){
+  const src=opSrc(it);
+  const b = fs=>P('봉헌기도', `<div class="sub" style="top:200pt">${esc(it.opWho ?? '다 같이')}</div><div class="center fitbox" style="top:300pt;--fs:${fs}pt;font-size:var(--fs);line-height:1.9;font-weight:600;padding:0 70pt;word-break:keep-all">${nl(opText(it))}${src?`<div class="light" style="margin-top:calc(var(--fs)*1.6);font-size:calc(var(--fs)*.62);font-weight:400;color:#777;line-height:1.5">(${esc(src)})</div>`:''}</div>`);
+  return b(fitFs(b, 22*F+1));
+}
 function offeringPages(it){
-  return [P('봉헌', `${it.who?`<div class="sub" style="top:168pt;font-size:17pt">${esc(it.who)}</div>`:''}
-<div class="center" style="top:212pt;font-size:19pt;font-weight:500">${esc(it.title||'')}</div>
-${scoreImg('offer',262,545,660,'악보 이미지를 올려 주세요')}
-<div class="center light" style="top:814pt;font-size:14.5pt;line-height:1.7">${nl(it.guide||'')}</div>
-<div class="center" style="top:908pt;font-size:16pt;font-weight:700">${esc(it.account||'')}</div>`)];
+  if(it.op!==false && opText(it).trim()) return [...offeringMain(it), offerPrayerPage(it)];
+  return offeringMain(it);
+}
+function offeringMain(it){
+  return [P('봉헌', `${it.who?`<div class="sub" style="top:168pt;font-size:18pt">${esc(it.who)}</div>`:''}
+${scoreImg('offer',246,540,660,'악보 이미지를 올려 주세요')}
+<div class="center light" style="top:814pt;font-size:15.5pt;line-height:1.7">${nl(it.guide||'')}</div>
+<div class="center" style="top:908pt;font-size:17pt;font-weight:700">${esc(it.account||'')}</div>`)];
 }
 function benedictionPages(it){
   if(it.lord){
     const b = fs=>P('축도', `<div class="center" style="top:170pt;font-size:50pt;font-weight:700;letter-spacing:.06em;color:var(--accent)">공동 축도</div>
-<div class="sub" style="top:290pt;font-size:21pt">주기도문</div>
+<div class="sub" style="top:290pt;font-size:22pt">주기도문</div>
 <div class="center light fitbox" style="top:372pt;--fs:${fs}pt;line-height:2.05">${nl(LORD)}</div>`);
-    return [b(fitFs(b,22*F))];
+    return [b(fitFs(b,22*F+1))];
   }
-  return [P('축도', `<div class="center" style="top:500pt;font-size:44pt;font-weight:700;line-height:1.3">${esc(it.who||'')}</div>`)];
+  return [P('축도', `<div class="center" style="top:400pt;font-size:44pt;font-weight:700;line-height:1.3">${esc(it.who||'')}</div>`)];
 }
 const rich = s => esc(s).replace(/\*\*(.+?)\*\*/gs,'<b style="font-weight:800">$1</b>').replace(/\n/g,'<br>');
 function newsPages(it){
   const list = (S.news||[]).map((x,i)=>({x,i})).filter(o=>o.x.trim()!=='');
-  const fs = 21*F;
-  const html = items => P('소식', `<div class="dl" style="left:58pt;right:58pt;top:200pt;--fs:${fs}pt">${items.map(o=>`<div style="display:flex;gap:calc(var(--fs)*.5);margin-bottom:calc(var(--fs)*1.2)"><div style="flex:none;min-width:calc(var(--fs)*1.7);font-size:calc(var(--fs)*1.2);font-weight:800;color:var(--accent);line-height:1.35">${o.n}.</div><div class="light" style="flex:1;font-size:var(--fs);line-height:1.6;word-break:keep-all">${rich(o.x)}</div></div>`).join('')}</div>`);
-  const pages=[]; let cur=[], n=0;
-  list.forEach(o=>{
-    const item={x:o.x,n:++n};
-    if(cur.length && bottomOf(html([...cur,item]))>LIMIT){ pages.push(html(cur)); cur=[item]; } else cur.push(item);
-  });
+  const fs = 19*F+1.5, acc=theme().accent;
+  const bfs = fs*0.8;   // 안내 상자는 소식보다 조금 작게
+  const tableHtml = bx => { const n=(bx.cols||[]).length, st=tStart(bx); const rows=(bx.rows||[]).filter(r=>r.kind || r.c.some(c=>(c||'').trim()));
+    const th=`padding:calc(var(--fs)*.38) calc(var(--fs)*.4);border-bottom:1.2pt solid ${acc};font-weight:800;color:${acc}`, td=`padding:calc(var(--fs)*.34) calc(var(--fs)*.4);border-bottom:.6pt solid #ddd`;
+    const cell=(r,j,last)=>`<td class="${j>=st?'light':''}" style="${td};${last?'border-bottom:none;':''}${j<st?'font-weight:700':''}">${esc(r.c[j]||'')}</td>`;
+    const w=j=> st ? (j? ((100-16)/Math.max(1,n-1)) : 16) : 100/n;
+    return `<div style="--fs:${bfs}pt;margin-top:calc(var(--fs)*1.0);border:1.5pt solid ${acc};border-radius:10pt;padding:calc(var(--fs)*.8) calc(var(--fs)*1.1)">
+<div style="font-size:calc(var(--fs)*1.05);font-weight:800;color:${acc};margin-bottom:calc(var(--fs)*.35)">${esc(boxTitle(bx.h))}</div>
+<table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:calc(var(--fs)*.95);line-height:1.4;text-align:center;word-break:keep-all"><colgroup>${(bx.cols||[]).map((c,j)=>`<col style="width:${w(j).toFixed(2)}%">`).join('')}</colgroup><thead><tr>${(bx.cols||[]).map(c=>`<th style="${th}">${esc(c)}</th>`).join('')}</tr></thead>
+<tbody>${rows.map((r,i)=>{ const last=i===rows.length-1; const pre=Array.from({length:st},(_,j)=>cell(r,j,last)).join('');
+  const mid=(span,t)=>`<td colspan="${span}" style="${td};${last?'border-bottom:none;':''}font-weight:800;color:${acc};letter-spacing:.08em">${t}</td>`;
+  if(r.kind==='praise' && n-st>=2) return `<tr>${pre}${mid(n-1-st,ROW_KINDS.praise)}${cell(r,n-1,last)}</tr>`;
+  if(r.kind==='scatter') return `<tr>${pre}${mid(n-st,ROW_KINDS.scatter)}</tr>`;
+  return `<tr>${(bx.cols||[]).map((c,j)=>cell(r,j,last)).join('')}</tr>`; }).join('')}</tbody></table></div>`; };
+  const boxHtml = bx => { if(bx.type==='table') return tableHtml(bx); const rows=(bx.rows||[]).filter(r=>(r.k||'').trim()||(r.v||'').trim());
+    return `<div style="--fs:${bfs}pt;margin-top:calc(var(--fs)*1.0);border:1.5pt solid ${acc};border-radius:10pt;padding:calc(var(--fs)*.8) calc(var(--fs)*1.1)">
+<div style="font-size:calc(var(--fs)*1.05);font-weight:800;color:${acc};margin-bottom:calc(var(--fs)*.45)">${esc(boxTitle(bx.h))}</div>
+${rows.map(r=>`<div style="display:flex;gap:calc(var(--fs)*.8);font-size:calc(var(--fs)*.95);line-height:1.5;word-break:keep-all">${(r.k||'').trim()?`<div style="flex:none;width:calc(var(--fs)*4.6);font-weight:700">${esc(r.k)}</div>`:''}<div class="light" style="flex:1">${nl(r.v||'')}</div></div>`).join('')}</div>`; };
+  const units = list.map((o,i)=>({html:`<div style="display:flex;align-items:baseline;gap:calc(var(--fs)*.35);margin-bottom:calc(var(--fs)*1.15)"><div style="flex:none;font-size:calc(var(--fs)*1.35);font-weight:800;color:var(--accent);line-height:1.1">${i+1}.</div><div class="light" style="flex:1;font-size:var(--fs);line-height:1.5;word-break:keep-all">${rich(o.x)}</div></div>`}));
+  (S.nboxes||[]).filter(bx=>bx.on && (bx.type==='table' ? (bx.rows||[]).some(r=>r.kind||r.c.some(c=>(c||'').trim())) : (bx.rows||[]).some(r=>(r.k||'').trim()||(r.v||'').trim()))).forEach(bx=>units.push({html:boxHtml(bx)}));
+  const html = us => P('소식', `<div class="dl" style="left:58pt;right:58pt;top:200pt;--fs:${fs}pt">${us.map(u=>u.html).join('')}</div>`);
+  const pages=[]; let cur=[];
+  units.forEach(u=>{ if(cur.length && bottomOf(html([...cur,u]))>LIMIT){ pages.push(html(cur)); cur=[u]; } else cur.push(u); });
   if(cur.length || !pages.length) pages.push(html(cur));
   return pages;
 }
 function sendingPages(it){
+  if(IMG.send) return [P(it.label||'파송', `${it.sub?`<div class="sub" style="top:158pt;font-size:18pt">${esc(it.sub)}</div>`:''}${scoreImg('send',238,650,694,'')}`)];
   const st = (it.lyrics||'').split(/\n\s*\n/).filter(x=>x.trim()).map(x=>`<div class="light" style="margin-bottom:calc(var(--fs)*2.4);line-height:1.9;word-break:keep-all">${nl(x.trim())}</div>`).join('');
   const b = fs=>P(it.label||'파송', `${it.sub?`<div class="sub" style="top:200pt">${esc(it.sub)}</div>`:''}<div class="center fitbox" style="top:318pt;--fs:${fs}pt">${st}</div>`);
-  return [b(fitFs(b, 26*F))];
+  return [b(fitFs(b, 26*F+1))];
+}
+function boardPages(){
+  const B=S.board; const secs=(B.secs||[]).filter(s=>(s.rows||[]).some(r=>(r.k||'').trim()||(r.v||'').trim()) || (s.h||'').trim());
+  const acc=theme().accent;
+  const sec = s=>`<div style="margin-bottom:calc(var(--fs)*1.25)">
+<div style="font-size:calc(var(--fs)*1.12);font-weight:800;color:${acc};padding-bottom:calc(var(--fs)*.3);border-bottom:1.5pt solid ${acc};margin-bottom:calc(var(--fs)*.55)">${esc(s.h||'')}</div>
+${(s.rows||[]).filter(r=>(r.k||'').trim()||(r.v||'').trim()).map(r=>`<div style="display:flex;gap:calc(var(--fs)*.8);margin-bottom:calc(var(--fs)*.3);line-height:1.5;word-break:keep-all">
+${(r.k||'').trim()?`<div style="flex:none;width:calc(var(--fs)*6.2);font-weight:700">${esc(r.k)}</div>`:''}<div class="light" style="flex:1;min-width:0">${nl(r.v||'')}</div></div>`).join('')}</div>`;
+  const b = (fs, list, title)=>P(title ?? (B.title||''), `<div class="dl" style="left:66pt;right:66pt;top:${title?200:84}pt;--fs:${fs}pt;font-size:var(--fs)">${list.map(sec).join('')}</div>`);
+  if(!secs.length) return [];
+  // 쪽 제목 없이 한 쪽에 모두 넣고, 넘치면 글씨를 줄입니다
+  const one = fs=>b(fs,secs,'');
+  const pages=[one(fitFs(one, 21*F, 9))];
+  return pages;
 }
 const BUILDERS = {calling:callingPages, creed:creedPages, hymn:hymnPages, prayer:prayerPages, common:commonPages, reading:readingPages,
   praise:praisePages, songs:songsPages, sermon:sermonPages, sacrament:sacramentPages, offering:offeringPages, benediction:benedictionPages, news:newsPages, sending:sendingPages};
 
 function allPages(){
   const out=[{html:cover(), raw:true}, {html:fin(orderPage())}];
-  for(const it of IT()) if(it.on && BUILDERS[it.id]) for(const h of BUILDERS[it.id](it)) out.push({html:fin(h)});
+  for(const it of IT()) if(it.on && it.id!=='sending' && BUILDERS[it.id]) for(const h of BUILDERS[it.id](it)) out.push({html:fin(h)});
+  if(S.board && S.board.on) for(const h of boardPages()) out.push({html:fin(h)});
+  const snd=IT().find(i=>i.id==='sending'); if(snd && snd.on) for(const h of sendingPages(snd)) out.push({html:fin(h)});
   return out;
 }
 
@@ -554,7 +651,7 @@ function itemBody(it){
     case 'sermon': f.push(w('설교자'), field('설교 제목',()=>it.title,v=>it.title=v)); break;
     case 'sacrament': f.push(w(), pick('성찬 예식문',()=>it.ver||'ordinary',v=>it.ver=v,[['ordinary','연중'],['easter','부활절 버전']]), field('집례',()=>it.celebrant,v=>it.celebrant=v), field('분급',()=>it.distributor,v=>it.distributor=v), field('성찬 찬양 제목',()=>it.title,v=>it.title=v), upload('성찬 찬양 악보 (주보용)','sac'), field('성찬 찬양 가사 (프레젠테이션용)',()=>it.sacLyrics,v=>it.sacLyrics=v,{area:1,rows:8,hint:'빈 줄로 나눈 덩어리마다 슬라이드 한 장이 됩니다.'}),
         mk('p',{class:'hint'},'성찬 예식문은 선택한 버전(연중 7쪽 / 부활절 6쪽)의 정해진 글을 씁니다.')); break;
-    case 'offering': f.push(w(), field('봉헌 찬양 제목',()=>it.title,v=>it.title=v), upload('봉헌 찬양 악보','offer'), field('헌금 안내 문구',()=>it.guide,v=>it.guide=v,{area:1,rows:3}), field('헌금 계좌',()=>it.account,v=>it.account=v)); break;
+    case 'offering': f.push(w(), field('봉헌 찬양 제목',()=>it.title,v=>it.title=v), upload('봉헌 찬양 악보','offer'), field('헌금 안내 문구',()=>it.guide,v=>it.guide=v,{area:1,rows:3}), field('헌금 계좌',()=>it.account,v=>it.account=v), check('봉헌 다음에 봉헌기도 쪽 넣기 (순서표에는 나오지 않음)',()=>it.op!==false,v=>it.op=v), field('봉헌기도 문',()=>opText(it),v=>it.opText=v,{area:1,rows:9}), field('봉헌기도 출처 (비우면 안 나옴)',()=>opSrc(it),v=>it.opSrc=v)); break;
     case 'benediction': f.push(w('축도하는 사람'), check('주기도문과 함께 공동 축도 쪽으로 만들기',()=>it.lord,v=>it.lord=v)); break;
     case 'news': f.push(w(), mk('p',{class:'hint'},'소식 내용은 아래 “소식”에서 입력합니다.')); break;
     case 'songs': {
@@ -573,7 +670,7 @@ function itemBody(it){
       });
       f.push(mk('button',{class:'btn ghost',type:'button',onclick:()=>{ L.push({sid:'s'+Date.now().toString(36),title:'',lyrics:''}); buildForm(); render(); }},'+ 곡 추가'));
       break; }
-    case 'sending': f.push(w(), field('위쪽 문구',()=>it.sub,v=>it.sub=v), field('가사 (연 사이는 빈 줄)',()=>it.lyrics,v=>it.lyrics=v,{area:1,rows:7,hint:'프레젠테이션에서는 빈 줄로 나눈 연마다 슬라이드 한 장이 됩니다.'})); break;
+    case 'sending': f.push(w(), field('위쪽 문구',()=>it.sub,v=>it.sub=v), upload('파송 악보 (주보용 · 올리면 주보에 가사 대신 악보가 들어갑니다)','send'), field('가사 (연 사이는 빈 줄 · 프레젠테이션용)',()=>it.lyrics,v=>it.lyrics=v,{area:1,rows:7,hint:'프레젠테이션에서는 빈 줄로 나눈 연마다 슬라이드 한 장이 됩니다.'})); break;
   }
   return mk('div',{class:'ibody'},...f);
 }
@@ -627,6 +724,7 @@ function buildForm(){
   // 5 본문
   panel.append(mk('section',{class:'sec'},mk('h2',{},'성경 본문'),
     field('본문 구절',()=>S.bibleRef,v=>S.bibleRef=v,{hint:'순서표, 성경봉독, 설교 쪽에 함께 쓰입니다.'}),
+    field('성경 번역본 (예: 새번역, 공동번역, 개역개정)',()=>S.bibleVer||'',v=>S.bibleVer=v,{hint:'적으면 성경봉독·설교 쪽과 슬라이드의 본문 구절 옆에 “(새번역)”처럼 붙습니다.'}),
     field('본문 내용',()=>S.bible,v=>S.bible=v,{area:1,rows:12,hint:'한 절씩 “5. 내용” 형식으로 줄을 나눠 붙여 넣으세요. 첫 절은 사회자(일반 글씨), 다음 절은 회중(굵게)으로 번갈아 나옵니다. 쪽은 자동으로 나뉩니다.'}),
     pick('읽는 방식',()=>S.readMode||'alt',v=>S.readMode=v,[['alt','사회자와 회중이 번갈아 읽기'],['all','모든 구절 다 같이 읽기']]),
     check('마지막 절은 “(다같이)”로 함께 읽기',()=>S.lastAll,v=>S.lastAll=v)));
@@ -639,8 +737,76 @@ function buildForm(){
     nl_.append(mk('button',{class:'btn ghost',type:'button',onclick:()=>{S.news.push('');drawNews();later();const ins=nl_.querySelectorAll('input');ins[ins.length-1].focus();}},'+ 소식 추가'));
   };
   drawNews();
-  panel.append(mk('section',{class:'sec'},mk('h2',{},'소식',mk('span',{},'번호는 자동으로 붙습니다')),nl_,
+  const nxw=mk('div',{});
+  const growN=t=>{ t.style.height='auto'; t.style.height=(t.scrollHeight+2)+'px'; };
+  const drawNext=()=>{ nxw.innerHTML='';
+    S.nboxes.forEach((NX,bi)=>{ const box=mk('div',{class:'bsec'});
+      const hd=mk('input',{type:'text','aria-label':'상자 제목',class:'bh'}); hd.value=NX.h||''; hd.addEventListener('input',()=>{NX.h=hd.value;later();});
+      const on=mk('input',{type:'checkbox','aria-label':'소식 쪽에 넣기'}); on.checked=!!NX.on; on.addEventListener('change',()=>{NX.on=on.checked;later();});
+      const up=mk('button',{class:'btn ghost',type:'button','aria-label':'상자 위로',disabled:bi===0,onclick:()=>{ [S.nboxes[bi-1],S.nboxes[bi]]=[S.nboxes[bi],S.nboxes[bi-1]]; drawNext(); later(); }},'↑');
+      const del=mk('button',{class:'btn ghost',type:'button','aria-label':'상자 지우기',onclick:()=>{ if(confirm(`“${boxTitle(NX.h)||'이 상자'}”을(를) 지울까요?`)){ S.nboxes.splice(bi,1); drawNext(); later(); } }},'×');
+      box.append(mk('div',{class:'bhead'},hd,mk('label',{style:'display:flex;gap:6px;align-items:center;font-size:13px;white-space:nowrap'},on,'넣기'),up,del));
+      if(NX.type==='table'){
+        const tb=mk('div',{class:'ptab'}); const n=NX.cols.length, st=tStart(NX); tb.style.gridTemplateColumns= st ? `60px repeat(${n-1},1fr) 104px 30px` : `repeat(${n},1fr) 104px 30px`;
+        NX.cols.forEach((c,ci)=>{ const e=mk('input',{type:'text','aria-label':'열 제목',class:'pth'}); e.value=c; e.addEventListener('input',()=>{NX.cols[ci]=e.value;later();}); tb.append(e); });
+        tb.append(mk('span',{class:'pthp'},'그 주 예배'), mk('span',{}));
+        NX.rows.forEach((r,ri)=>{
+          NX.cols.forEach((c,ci)=>{ const mid = ci>=st && ci<n-1; const e=mk('input',{type:'text','aria-label':`${ri+1}번째 줄 ${c}`});
+            const hide = ci>=st && ((r.kind==='praise' && mid) || r.kind==='scatter');
+            if(hide){ e.value= ci===st?ROW_KINDS[r.kind]:''; e.disabled=true; e.className='pdis'; } else { e.value=r.c[ci]||''; e.addEventListener('input',()=>{r.c[ci]=e.value;later();}); }
+            tb.append(e); });
+          const pc=mk('select',{'aria-label':`${r.c[0]||ri+1} 그 주 예배`,class:'psel'}); [['','주일예배'],['praise','찬양예배'],['scatter','흩어지는 예배']].forEach(([v,t])=>{ const o=mk('option',{value:v},t); if((r.kind||'')===v) o.selected=true; pc.append(o); });
+          pc.addEventListener('change',()=>{ r.kind=pc.value; drawNext(); later(); });
+          tb.append(pc);
+          tb.append(mk('button',{class:'btn ghost',type:'button','aria-label':'줄 지우기',onclick:()=>{ NX.rows.splice(ri,1); drawNext(); later(); }},'×')); });
+        box.append(tb, mk('div',{style:'display:flex;gap:6px;flex-wrap:wrap'},
+          mk('button',{class:'btn ghost',type:'button',onclick:()=>{ NX.rows.push({c:NX.cols.map(()=>''),kind:''}); drawNext(); later(); }},'+ 줄 추가'),
+          ...(st ? [mk('button',{class:'btn ghost',type:'button',onclick:()=>{ if(!NX.rows.length) NX.rows.push({c:NX.cols.map(()=>''),kind:''}); NX.rows[0].c[0]=nextSunday(); drawNext(); later(); }},'다음 주일 날짜 넣기')] : [])),
+          mk('p',{class:'hint',style:'margin-top:6px'},'“그 주 예배”에서 찬양예배를 고르면 사회·대표기도 자리에 “찬양예배”가 나오고 설교자만 적으면 됩니다. 흩어지는 예배를 고르면 칸 전체에 “흩어지는 예배”가 나옵니다.'));
+        nxw.append(box); return;
+      }
+      NX.rows.forEach((r,ri)=>{
+        const k=mk('input',{type:'text','aria-label':'항목 이름',class:'bk'}); k.value=r.k||''; k.addEventListener('input',()=>{r.k=k.value;later();});
+        const v=mk('textarea',{rows:1,'aria-label':`${r.k||'항목'} 내용`,class:'bv',placeholder:'이름이나 내용'}); v.value=r.v||''; v.addEventListener('input',()=>{r.v=v.value;growN(v);later();}); requestAnimationFrame(()=>growN(v));
+        const x=mk('button',{class:'btn ghost',type:'button','aria-label':'줄 지우기',onclick:()=>{ NX.rows.splice(ri,1); drawNext(); later(); }},'×');
+        box.append(mk('div',{class:'brow'},k,v,x));
+      });
+      box.append(mk('button',{class:'btn ghost',type:'button',onclick:()=>{ NX.rows.push({k:'',v:''}); drawNext(); later(); }},'+ 줄 추가'));
+      nxw.append(box);
+    });
+    nxw.append(mk('button',{class:'btn ghost',type:'button',onclick:()=>{ S.nboxes.push({on:true,h:'새 안내',rows:[{k:'',v:''}]}); drawNext(); later(); }},'+ 안내 상자 추가'),
+      mk('p',{class:'hint'},'소식 아래에 상자로 들어갑니다. 제목의 {월}은 예배 날짜의 달로 바뀝니다 (예: {월} 생일자 → 1월 생일자). 항목 이름을 비우면 내용이 한 줄 전체로 나옵니다.'));
+  };
+  drawNext();
+  panel.append(mk('section',{class:'sec'},mk('h2',{},'소식',mk('span',{},'번호는 자동으로 붙습니다')),nl_,nxw,
     mk('p',{class:'hint'},'Enter로 줄을 바꾸고, 굵게 할 글씨를 선택한 뒤 [굵게]를 누르면 **글씨** 로 표시됩니다. 소식이 많아지면 쪽이 자동으로 늘어납니다. 소식 쪽은 “예배 순서”에서 체크되어 있어야 보입니다.')));
+  // 7 출석 · 헌금 · 섬김
+  const B=S.board, bw=mk('div',{});
+  const grow=t=>{ t.style.height='auto'; t.style.height=(t.scrollHeight+2)+'px'; };
+  const drawBoard=()=>{ bw.innerHTML='';
+    B.secs.forEach((s,si)=>{
+      const box=mk('div',{class:'bsec'});
+      const hd=mk('input',{type:'text','aria-label':`${si+1}번째 묶음 제목`,class:'bh'}); hd.value=s.h||''; hd.addEventListener('input',()=>{s.h=hd.value;later();});
+      const del=mk('button',{class:'btn ghost',type:'button','aria-label':'묶음 지우기',onclick:()=>{ if(confirm(`“${s.h||'이 묶음'}”을(를) 지울까요?`)){ B.secs.splice(si,1); drawBoard(); later(); } }},'묶음 지우기');
+      box.append(mk('div',{class:'bhead'},hd,del));
+
+      s.rows.forEach((r,ri)=>{
+        const k=mk('input',{type:'text','aria-label':'항목 이름',class:'bk'}); k.value=r.k||''; k.addEventListener('input',()=>{r.k=k.value;later();});
+        const v=mk('textarea',{rows:1,'aria-label':`${r.k||'항목'} 내용`,class:'bv',placeholder:'이름이나 내용 (Enter로 줄 바꿈)'}); v.value=r.v||''; v.addEventListener('input',()=>{r.v=v.value;grow(v);later();}); requestAnimationFrame(()=>grow(v));
+        const up=mk('button',{class:'btn ghost',type:'button','aria-label':'위로',disabled:ri===0,onclick:()=>{ [s.rows[ri-1],s.rows[ri]]=[s.rows[ri],s.rows[ri-1]]; drawBoard(); later(); }},'↑');
+        const x=mk('button',{class:'btn ghost',type:'button','aria-label':'줄 지우기',onclick:()=>{ s.rows.splice(ri,1); drawBoard(); later(); }},'×');
+        box.append(mk('div',{class:'brow'},k,v,up,x));
+      });
+      box.append(mk('button',{class:'btn ghost',type:'button',onclick:()=>{ s.rows.push({k:'',v:''}); drawBoard(); later(); const ks=box.parentNode.querySelectorAll('.bsec')[si].querySelectorAll('.bk'); ks[ks.length-1]?.focus(); }},'+ 줄 추가'));
+      bw.append(box);
+    });
+    bw.append(mk('button',{class:'btn ghost',type:'button',onclick:()=>{ B.secs.push({h:'새 묶음',rows:[{k:'',v:''}]}); drawBoard(); later(); }},'+ 묶음 추가'));
+  };
+  drawBoard();
+  panel.append(mk('section',{class:'sec'},mk('h2',{},'출석 · 헌금 · 섬김',mk('span',{},'소식 다음에 제목 없이 한 쪽으로 들어갑니다')),
+    check('주보에 넣기',()=>B.on,v=>B.on=v),
+    bw,
+    mk('p',{class:'hint'},'묶음 제목(예: 지난주 출석)과 항목 이름(예: 00조, 약정헌금, 조장)은 마음대로 바꿀 수 있습니다. 항목 이름을 비우면 내용이 한 줄 전체로 나옵니다. 내용이 비어 있는 줄은 주보에 나오지 않습니다. 모든 묶음이 한 쪽에 들어가도록 글이 많으면 글씨가 자동으로 작아집니다. 프레젠테이션에는 들어가지 않습니다.')));
 }
 
 /* ---------------- 상태 / 탭 ---------------- */
@@ -746,7 +912,9 @@ const SLCSS = `
 .sl .cart{position:absolute;left:0;top:0;width:1100px;height:1080px;overflow:hidden}
 .sl .cart svg{width:1100px;height:1080px;display:block}
 .sl .cpanel{position:absolute;left:1196px;top:120px;width:620px;height:840px;display:flex;flex-direction:column;justify-content:space-between}
-.sl .motto{font-size:26px;color:#5F6670;font-weight:500}
+.sl .motto1{font-size:32px;color:#222;font-weight:800;margin:0 0 8px}
+.sl .mottos p{margin-top:0}
+.sl .motto{font-size:24px;color:#5F6670;font-weight:400}
 .sl .clogo{width:600px;height:auto;display:block}
 .sl .ctitle{border-top:6px solid var(--acc);padding-top:36px}
 .sl .ctitle h1{font-size:60px;font-weight:800;line-height:1.2;color:var(--ink)}
@@ -847,7 +1015,7 @@ function rowHtml(kind, who, text, all){
 function sCover(){
   const svg = artSvg().replace(' width="768pt" height="534pt"',` width="1100" height="1080" preserveAspectRatio="${COVER_ALIGN[S.cover]||'xMidYMid'} slice"`)
     .replace(/id="([^"]+)"/g,'id="$1_sl"').replace(/url\(#([^)]+)\)/g,'url(#$1_sl)');
-  return `<div class="sl cover" style="${vars()}"><div class="cart">${svg}</div><div class="cpanel"><p class="motto">온전한 사랑으로 경계를 녹이는 교회</p><img class="clogo" src="${LOGO}" alt="로뎀나무그늘교회"><div class="ctitle"><h1>${esc(S.label)}</h1>${S.special?`<p class="csp">${esc(S.special)}</p>`:''}<p>${S.mode==='praise'?'찬양예배':'주일예배'}</p></div><div class="cinfo"><p>${esc(joinSub(dateStr(),S.time))}</p><p>${esc(S.place||'')} ${esc(S.placeSub||'')}</p></div></div><div class="cbar"></div></div>`;
+  return `<div class="sl cover" style="${vars()}"><div class="cart">${svg}</div><div class="cpanel"><div class="mottos"><p class="motto1">하나님의 시간을 사는 퀴어 그리스도인</p><p class="motto">온전한 사랑으로 경계를 녹이는 교회</p></div><img class="clogo" src="${LOGO}" alt="로뎀나무그늘교회"><div class="ctitle"><h1>${esc(S.label)}</h1>${S.special?`<p class="csp">${esc(S.special)}</p>`:''}<p>${S.mode==='praise'?'찬양예배':'주일예배'}</p></div><div class="cinfo"><p>${esc(joinSub(dateStr(),S.time))}</p><p>${esc(S.place||'')} ${esc(S.placeSub||'')}</p></div></div><div class="cbar"></div></div>`;
 }
 const SL = {
   calling: it=>[slide('예배의 부름', it.who, `<p class="call">${nl(it.text)}</p>`, 'c')],
@@ -870,12 +1038,13 @@ const SL = {
   prayer: it=>[slide('대표기도','',`<p class="big">${esc(it.who)}</p>`,'c')],
   common: it=>pack(b=>slide('공동기도', joinSub(it.who,it.source), b.join(''), 'c'), stanzas(it.text).flatMap(x=>chunk(x,160)).map(x=>`<p class="stz">${nl(x)}</p>`)),
   reading: it=>{
-    const sub = joinSub(S.bibleRef, S.readMode==='all'?'모든 구절을 다 같이 읽습니다':'일반 글씨는 사회자, 굵은 글씨는 회중이 읽습니다');
+    const sub = joinSub(refStr(), S.readMode==='all'?'모든 구절을 다 같이 읽습니다':'일반 글씨는 사회자, 굵은 글씨는 회중이 읽습니다');
     const bl = parseVerses().flatMap(v=>[...(v.all?['<p class="v B">(다 같이)</p>']:[]), `<p class="v ${v.kind}">${v.n!=null?v.n+'. ':''}${v.html}</p>`]);
-    return pack(b=>slide('성경봉독', sub, b.join('')), bl);
+    const ttl = (S.bibleRef||'').trim() ? [{sec:'성경봉독', html:slide('성경봉독', '', `<p class="big">${esc(S.bibleRef)}</p>${(S.bibleVer||'').trim()?`<p class="meta">${esc(S.bibleVer.trim())}</p>`:''}`, 'c')}] : [];
+    return [...ttl, ...pack(b=>slide('성경봉독', sub, b.join('')), bl)];
   },
   praise: it=>[slide('찬양', it.who, `<p class="big">${esc(it.title||'')}</p>`, 'c')],
-  sermon: it=>[slide('설교','',`<p class="big">${esc(it.title||'')}</p><p class="meta">${esc(it.who||'')}</p><p class="meta">${esc(S.bibleRef||'')}</p>`,'c')],
+  sermon: it=>[slide('설교','',`<p class="big">${esc(it.title||'')}</p><p class="meta">${esc(it.who||'')}</p><p class="meta">${esc(refStr())}</p>`,'c')],
   sacrament: it=>{
     const ver = SACV[it.ver]?it.ver:'ordinary', out=[];
     const intro = [it.celebrant?`집례 ${it.celebrant}`:'', it.distributor?`분급 ${it.distributor}`:'', '글루텐 프리 비건 빵과 포도주스로 나눕니다'].filter(Boolean).join(' · ');
@@ -888,7 +1057,7 @@ const SL = {
     });
     return out;
   },
-  offering: it=>[slide('봉헌', joinSub(it.who,it.title), `<div class="offer"><div class="sc">${IMG.offer?`<img src="${IMG.offer}" alt="봉헌 찬양 악보">`:`<div class="tt">${esc(it.title||'')}</div>`}</div><div class="info"><p class="g">${nl(it.guide||'')}</p>${it.account?`<p class="ac">${esc(it.account)}</p>`:''}</div></div>`)],
+  offering: it=>[slide('봉헌', joinSub(it.who,it.title), `<div class="offer"><div class="sc">${IMG.offer?`<img src="${IMG.offer}" alt="봉헌 찬양 악보">`:`<div class="tt">${esc(it.title||'')}</div>`}</div><div class="info"><p class="g">${nl(it.guide||'')}</p>${it.account?`<p class="ac">${esc(it.account)}</p>`:''}</div></div>`), ...((it.op!==false && opText(it).trim()) ? [{sec:'봉헌기도', html:slide('봉헌기도', it.opWho ?? '다 같이', `<p class="call">${nl(opText(it))}</p>${opSrc(it)?`<p style="margin-top:30px;font-size:calc(30px*var(--k,1));color:#888;text-align:center">(${esc(opSrc(it))})</p>`:''}`, 'c')}] : [])],
   benediction: it=>{
     if(!it.lord) return [slide('축도','',`<p class="big">${esc(it.who||'')}</p>`,'c')];
     return pack(b=>slide('축도','공동 축도 · 주기도문',b.join(''),'c'), LORD.split('\n').map(l=>`<p class="stz" style="margin:0">${esc(l)}</p>`));
@@ -971,7 +1140,7 @@ function audStatus(){
 /* 청중 화면: 이 페이지를 다른 창(또는 프로젝터에 연결된 다른 컴퓨터)에서 열고 "청중 화면으로 쓰기" */
 const sleep = ms=>new Promise(r=>setTimeout(r,ms));
 function deckPayload(){
-  const keep=['mode','cover','special','season','seasonName','label','date','time','place','placeSub','bibleRef','bible','readMode','lastAll','news'];
+  const keep=['mode','cover','special','season','seasonName','label','date','time','place','placeSub','bibleRef','bibleVer','bible','readMode','lastAll','news'];
   const o={}; keep.forEach(k=>o[k]=S[k]); if(S.mode==='praise') o.pitems=S.pitems; else o.items=S.items;
   return o;
 }
