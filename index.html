@@ -109,6 +109,7 @@ body{margin:0;background:var(--ui-bg);color:var(--ui-ink);font:14px/1.5 'Noto Sa
   <button class="btn" id="show" type="button">프레젠테이션</button>
   <button class="btn ghost" id="ppt" type="button" style="padding:10px 14px;font-weight:700">PPT 저장</button>
   <button class="btn ghost" id="spdf" type="button" style="padding:10px 14px;font-weight:700" title="프레젠테이션 슬라이드를 PDF 한 파일로 내려받습니다">슬라이드 PDF</button>
+  <button class="btn ghost" id="vwbtn" type="button" style="padding:10px 14px;font-weight:700" title="스마트폰으로 넘겨 보는 주보 파일(view.html)을 만듭니다. GitHub에 올려 링크로 나눌 수 있어요">게시용 보기 파일</button>
   <button class="btn ghost" id="bksave" type="button" style="padding:10px 14px" title="지금까지 입력한 내용을 파일로 내려받아 둡니다">백업 저장</button>
   <button class="btn ghost" id="bkload" type="button" style="padding:10px 14px" title="백업 파일을 불러와 입력 내용을 되살립니다">백업 불러오기</button>
   <input type="file" id="bkfile" accept=".json,application/json" hidden>
@@ -959,14 +960,14 @@ const SLCSS = `
 .sl.cover{padding:0;display:block}
 .sl .cart{position:absolute;left:0;top:0;width:1100px;height:1080px;overflow:hidden}
 .sl .cart svg{width:1100px;height:1080px;display:block}
-.sl .cpanel{position:absolute;left:1196px;top:120px;width:620px;height:840px;display:flex;flex-direction:column;justify-content:space-between}
+.sl .cpanel{position:absolute;left:1166px;top:120px;width:690px;height:840px;display:flex;flex-direction:column;justify-content:space-between}
 .sl .motto1{font-size:32px;color:#222;font-weight:800;margin:0 0 8px}
 .sl .mottos p{margin-top:0}
 .sl .motto{font-size:24px;color:#5F6670;font-weight:400}
-.sl .clogo{width:600px;height:auto;display:block}
+.sl .clogo{width:690px;height:auto;display:block}
 .sl .ctitle{border-top:6px solid var(--acc);padding-top:36px}
-.sl .ctitle h1{font-size:60px;font-weight:800;line-height:1.2;color:var(--ink)}
-.sl .ctitle p.csp{font-size:46px;font-weight:800;color:var(--acc);line-height:1.25;margin-top:12px;word-break:keep-all}
+.sl .ctitle h1{font-size:46px;font-weight:800;line-height:1.2;color:var(--ink)}
+.sl .ctitle p.csp{font-size:36px;font-weight:800;color:var(--acc);line-height:1.25;margin-top:12px;word-break:keep-all}
 .sl .ctitle p{font-size:44px;font-weight:500;margin-top:16px}
 .sl .cinfo p{font-size:28px;color:#5F6670;line-height:1.6}
 .sl .cbar{position:absolute;left:1100px;bottom:0;width:820px;height:16px;background:var(--acc)}
@@ -1076,7 +1077,7 @@ function rowHtml(kind, who, text, all){
 function sCover(){
   const svg = artSvg().replace(' width="768pt" height="534pt"',` width="1100" height="1080" preserveAspectRatio="${COVER_ALIGN[S.cover]||'xMidYMid'} slice"`)
     .replace(/id="([^"]+)"/g,'id="$1_sl"').replace(/url\(#([^)]+)\)/g,'url(#$1_sl)');
-  return `<div class="sl cover" style="${vars()}"><div class="cart">${svg}</div><div class="cpanel"><div class="mottos"><p class="motto1">하나님의 시간을 사는 퀴어 그리스도인</p><p class="motto">온전한 사랑으로 경계를 녹이는 교회</p></div><img class="clogo" src="${LOGO}" alt="로뎀나무그늘교회"><div class="ctitle"><h1>${esc(S.label)}</h1>${S.special?`<p class="csp">${esc(S.special)}</p>`:''}<p>${S.mode==='praise'?'찬양예배':'주일예배'}</p></div><div class="cinfo"><p>${esc(joinSub(dateStr(),S.time))}</p><p>${esc(S.place||'')} ${esc(S.placeSub||'')}</p></div></div><div class="cbar"></div></div>`;
+  return `<div class="sl cover" style="${vars()}"><div class="cart">${svg}</div><div class="cpanel"><div class="mottos"><p class="motto1">하나님의 시간을 사는 퀴어 그리스도인</p><p class="motto">온전한 사랑으로 경계를 녹이는 교회</p></div><img class="clogo" src="${LOGO}" alt="로뎀나무그늘교회"><div class="ctitle"><h1>${esc(S.label)}</h1>${S.special?`<p class="csp">${esc(S.special)}</p>`:''}</div><div class="cinfo"><p>${esc(joinSub(dateStr(),S.time))}</p><p>${esc(S.place||'')} ${esc(S.placeSub||'')}</p></div></div><div class="cbar"></div></div>`;
 }
 const SL = {
   calling: it=>[slide('예배의 부름', it.who, `<p class="call">${nl(it.text)}</p>`, 'c')],
@@ -1465,6 +1466,37 @@ async function makeSlidePdf(){
   finally{ btn.disabled=false; }
 }
 document.getElementById('spdf').addEventListener('click',makeSlidePdf);
+
+/* 게시용 보기 파일 (스마트폰: 오른쪽 누르면 다음 쪽, 왼쪽 누르면 앞 쪽, 두 손가락 확대) */
+const VIEWER_TPL = "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no\">\n<meta name=\"robots\" content=\"noindex,nofollow\">\n<title>__TITLE__<\/title>\n<style>\nhtml,body{margin:0;height:100%;background:#24282c;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}\n#st{position:fixed;inset:0;overflow:hidden}\n#pg{position:absolute;left:50%;top:50%;display:block;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.45);transform-origin:0 0;will-change:transform;-webkit-user-drag:none;pointer-events:none}\n#bar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;align-items:center;padding:10px 0 calc(10px + env(safe-area-inset-bottom));pointer-events:none;transition:opacity .25s}\n#bar .c{background:rgba(0,0,0,.6);color:#fff;border-radius:18px;padding:6px 14px;font-size:14px;font-variant-numeric:tabular-nums}\n#zr{pointer-events:auto;border:0;background:rgba(0,0,0,.6);color:#fff;border-radius:18px;padding:6px 12px;font-size:14px;display:none}\n#hint{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;text-align:center;font-size:16px;line-height:1.7;transition:opacity .4s}\n#hint b{display:inline-block;border:1px solid rgba(255,255,255,.6);border-radius:8px;padding:2px 8px;margin:0 2px}\n<\/style><\/head><body>\n<div id=\"st\"><img id=\"pg\" alt=\"\"><\/div>\n<div id=\"bar\"><span class=\"c\" id=\"cnt\"><\/span><button id=\"zr\" type=\"button\">원래 크기<\/button><\/div>\n<div id=\"hint\"><div><b>오른쪽<\/b>을 누르면 다음 쪽<br><b>왼쪽<\/b>을 누르면 앞 쪽<br>두 손가락으로 벌리면 확대<\/div><\/div>\n<script>\nconst PAGES=__PAGES__;\nconst st=document.getElementById('st'), img=document.getElementById('pg'), cnt=document.getElementById('cnt'), zr=document.getElementById('zr'), hint=document.getElementById('hint');\nlet i=0, s=1, tx=0, ty=0, bw=0, bh=0;\ntry{ const k=+sessionStorage.getItem('jubo-page'); if(k>0&&k<PAGES.length) i=k; }catch(e){}\nfunction fit(){ const W=innerWidth, H=innerHeight, r=img.naturalWidth/img.naturalHeight||0.75; const pad=H>W?0:12;\n  bw=Math.min(W-pad, (H-pad)*r); bh=bw/r; img.style.width=bw+'px'; img.style.height=bh+'px'; apply(); }\nfunction clamp(){ const mx=Math.max(0,(bw*s-innerWidth)/2), my=Math.max(0,(bh*s-innerHeight)/2); tx=Math.min(mx,Math.max(-mx,tx)); ty=Math.min(my,Math.max(-my,ty)); }\nfunction apply(){ clamp(); img.style.transform=`translate(${tx-bw*s/2}px,${ty-bh*s/2}px) scale(${s})`; zr.style.display=s>1.02?'inline-block':'none'; }\nfunction show(n){ if(n<0||n>=PAGES.length) return; i=n; s=1; tx=ty=0; img.src=PAGES[i]; cnt.textContent=`${i+1} / ${PAGES.length}`; try{ sessionStorage.setItem('jubo-page',i); }catch(e){} }\nimg.onload=fit; addEventListener('resize',fit);\nzr.onclick=e=>{ e.stopPropagation(); s=1; tx=ty=0; apply(); };\n// 손가락 조작: 누르기(쪽 넘김), 밀기(쪽 넘김), 두 손가락 벌리기(확대), 확대 중 끌기(이동), 두 번 누르기(확대/원래대로)\nconst P=new Map(); let g=null, lastTap=0;\nconst C=()=>({x:innerWidth/2,y:innerHeight/2});\nst.addEventListener('pointerdown',e=>{ st.setPointerCapture(e.pointerId); P.set(e.pointerId,{x:e.clientX,y:e.clientY});\n  if(P.size===1) g={t0:Date.now(),x0:e.clientX,y0:e.clientY,tx0:tx,ty0:ty,moved:false,pinch:false};\n  if(P.size===2){ const [a,b]=[...P.values()]; const m={x:(a.x+b.x)/2,y:(a.y+b.y)/2}, c=C(); g={...g,pinch:true,moved:true,d0:Math.hypot(a.x-b.x,a.y-b.y),s0:s,u:{x:(m.x-c.x-tx)/s,y:(m.y-c.y-ty)/s}}; }\n});\nst.addEventListener('pointermove',e=>{ if(!P.has(e.pointerId)||!g) return; P.set(e.pointerId,{x:e.clientX,y:e.clientY});\n  if(g.pinch && P.size>=2){ const [a,b]=[...P.values()]; const m={x:(a.x+b.x)/2,y:(a.y+b.y)/2}, c=C();\n    s=Math.min(5,Math.max(1,g.s0*Math.hypot(a.x-b.x,a.y-b.y)/g.d0)); tx=m.x-c.x-g.u.x*s; ty=m.y-c.y-g.u.y*s; apply(); return; }\n  const dx=e.clientX-g.x0, dy=e.clientY-g.y0; if(Math.hypot(dx,dy)>10) g.moved=true;\n  if(s>1.02 && !g.pinch){ tx=g.tx0+dx; ty=g.ty0+dy; apply(); }\n});\nfunction up(e){ if(!P.has(e.pointerId)) return; P.delete(e.pointerId); if(P.size>0||!g) return;\n  const dt=Date.now()-g.t0, dx=e.clientX-g.x0, dy=e.clientY-g.y0;\n  if(g.pinch){ if(s<1.05){ s=1; tx=ty=0; apply(); } g=null; return; }\n  if(!g.moved && dt<350){ const now=Date.now();\n    if(now-lastTap<300 && s>1.02){ s=1; tx=ty=0; apply(); lastTap=0; }       // 확대 중 두 번 누르면 원래대로\n    else if(s<=1.02){ if(e.clientX>innerWidth/2) show(i+1); else show(i-1); lastTap=now; }\n    else lastTap=now;\n  } else if(s<=1.02 && Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.3){ show(dx<0?i+1:i-1); }\n  g=null; }\nst.addEventListener('pointerup',up); st.addEventListener('pointercancel',up);\n// 컴퓨터: 화살표 키, Ctrl+휠 확대\naddEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown') show(i+1); if(e.key==='ArrowLeft'||e.key==='PageUp') show(i-1); if(e.key==='Home') show(0); if(e.key==='End') show(PAGES.length-1); });\nst.addEventListener('wheel',e=>{ e.preventDefault(); if(e.ctrlKey||s>1.02){ const c=C(), u={x:(e.clientX-c.x-tx)/s,y:(e.clientY-c.y-ty)/s}; s=Math.min(5,Math.max(1,s*Math.exp(-e.deltaY*0.002))); tx=e.clientX-c.x-u.x*s; ty=e.clientY-c.y-u.y*s; if(s<1.02){s=1;tx=ty=0;} apply(); } else if(Math.abs(e.deltaY)>20){ show(e.deltaY>0?i+1:i-1); } },{passive:false});\ndocument.addEventListener('gesturestart',e=>e.preventDefault());\n// 처음 한 번 사용법 안내\nlet seen=false; try{ seen=localStorage.getItem('jubo-viewer-hint')==='1'; }catch(e){}\nif(seen) hint.remove(); else { const off=()=>{ hint.style.opacity=0; setTimeout(()=>hint.remove(),400); try{ localStorage.setItem('jubo-viewer-hint','1'); }catch(e){} }; hint.addEventListener('pointerdown',e=>{ e.stopPropagation(); off(); }); setTimeout(off,3500); }\nshow(i);\n<\/script><\/body><\/html>\n";
+async function makeViewer(){
+  const btn=document.getElementById('vwbtn'); btn.disabled=true;
+  try{
+    await needLib('h2c');
+    setStatus('글꼴을 불러오는 중입니다…');
+    await document.fonts.ready;
+    render();
+    const xh=document.getElementById('xhost'), imgs=[];
+    for(let i=0;i<lastPages.length;i++){
+      setStatus(`보기 파일 만드는 중… ${i+1} / ${lastPages.length}`);
+      xh.innerHTML=lastPages[i].html; xh.querySelectorAll('.noex').forEach(n=>n.remove());
+      await new Promise(r=>requestAnimationFrame(()=>r()));
+      const cv=await html2canvas(xh.firstElementChild,{scale:1.45,backgroundColor:'#ffffff',useCORS:true,logging:false,width:1024,height:1366,windowWidth:1100});
+      imgs.push(cv.toDataURL('image/jpeg',0.82)); cv.width=cv.height=1;
+    }
+    xh.innerHTML='';
+    const title=`로뎀나무그늘교회 주보 ${dateStr()}`;
+    const html=VIEWER_TPL.replace('__TITLE__',()=>esc(title)).replace('__PAGES__',()=>JSON.stringify(imgs));
+    await saveFile(new Blob([html],{type:'text/html'}),'view.html');
+    setStatus('보기 파일(view.html)을 저장했습니다. GitHub 저장소에 올리면 …github.io/저장소이름/view.html 링크로 볼 수 있어요.');
+  }catch(e){
+    if(e&&e.code==='declined') setStatus('저장을 취소했습니다.');
+    else if(e&&e.code==='lib') exportFail(e,'보기 파일');
+    else setStatus('보기 파일을 만들지 못했습니다. 잠시 후 다시 시도해 주세요.',true);
+    console.error(e);
+  }finally{ btn.disabled=false; }
+}
+document.getElementById('vwbtn').addEventListener('click',makeViewer);
 
 /* 백업 저장 · 불러오기 (입력 내용 + 저장해 둔 봉헌·파송 악보) */
 document.getElementById('bksave').addEventListener('click', async()=>{
