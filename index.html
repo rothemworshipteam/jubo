@@ -69,6 +69,7 @@ body{margin:0;background:var(--ui-bg);color:var(--ui-ink);font:14px/1.5 'Noto Sa
 .ptab{display:grid;gap:4px;margin-bottom:8px;align-items:center}.ptab input{min-width:0;font:inherit;font-size:13px;background:var(--ui-field);border:1px solid var(--ui-line);border-radius:6px;padding:6px 7px;color:var(--ui-ink)}.ptab .pthp{font-size:12px;font-weight:800;color:var(--ui-acc);text-align:center}.ptab .psel{min-width:0;font:inherit;font-size:12px;background:var(--ui-field);border:1px solid var(--ui-line);border-radius:6px;padding:6px 2px;color:var(--ui-ink)}.ptab .pdis{opacity:.55;font-weight:700}
 .ptab .pth{font-weight:800;color:var(--ui-acc)}.ptab .btn{padding:4px 0}
 .bsub{font-size:14px;font-weight:800;margin:16px 0 4px;color:var(--ui-ink)}
+.bunit{flex:1;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ui-ink)}.bunit .bnum{flex:none;width:90px;min-height:auto}
 .bbrk{display:flex;gap:8px;align-items:center;margin:-2px 0 8px;font-size:13px;color:var(--ui-ink)}.bbrk label{display:flex;gap:5px;align-items:center;white-space:nowrap}.bbrk .bpt{flex:1;min-width:0;font:inherit;background:var(--ui-field);border:1px solid var(--ui-line);border-radius:8px;padding:6px 9px;color:var(--ui-ink)}
 .brow{display:flex;gap:6px;align-items:flex-start;margin-bottom:6px}
 .brow .bk{width:96px;flex:none;font:inherit;font-weight:700;color:var(--ui-ink);background:var(--ui-field);border:1px solid var(--ui-line);border-radius:8px;padding:7px 8px}
@@ -159,10 +160,10 @@ const BIBLE_SAMPLE = '5. 다음날 일어난 일이다. 백성의 지도자들�
 
 const BOARD_DEFAULT = ()=>({on:true, title:'출석 · 예물', secs:[
   {h:'지난주 출석', rows:[{k:'00조',v:''},{k:'00조',v:''}]},
-  {h:'향기로운 예물', rows:[{k:'약정헌금',v:''},{k:'주일헌금',v:''},{k:'감사헌금',v:''}]},
+  {h:'향기로운 예물', count:true, rows:[{k:'약정헌금',v:''},{k:'주일헌금',v:''},{k:'감사헌금',v:''}]},
   SUPPORT_SEC(),
   {h:'섬기는 이들', rows:[{k:'운영위원회',v:''},{k:'조장',v:''},{k:'다빛찬양대',v:''},{k:'라온워십',v:''},{k:'예배지원팀',v:''}]}
-], v:4});
+], v:5});
 const SUPPORT_SEC = ()=>({h:'우리가 후원하는 곳들', brk:true, pt:'후원 · 섬김', rows:[{k:'',v:'뉴스앤조이 · 띵동 · 친구사이 · 큐앤에이 · 한국다양성연구소'}]});
 const NEXT_DEFAULT = ()=>({on:true, h:'다음주 예배 안내', rows:[{k:'예배',v:'주일예배'},{k:'사회',v:''},{k:'기도',v:''},{k:'설교',v:''}]});
 const sundaysOf = (date)=>{ const d=new Date((date||S.date||'')+'T00:00:00'); if(isNaN(d)) return []; const y=d.getFullYear(), m=d.getMonth(), out=[];
@@ -229,6 +230,10 @@ if(!(S.board.v>=3)){
   if(!S.board.secs.some(s=>s.h==='후원단체')) S.board.secs.push(SUPPORT_SEC());
   S.board.v=3;
 }
+if(!(S.board.v>=5)){   // 향기로운 예물: 명단 대신 인원수
+  S.board.secs.forEach(s=>{ if(/예물|헌금/.test(s.h||'')){ s.count=true; s.rows.forEach(r=>{ const v=(r.v||'').trim(); if(v && !/^\d+\s*명?$/.test(v)) r.v=String(v.split(/[,，、\n·]+/).filter(x=>x.trim()).length); else r.v=v.replace(/\s*명$/,''); }); } });
+  if(S.board.v>=4) S.board.v=5;
+}
 if(!(S.board.v>=4)){
   const B=S.board, si=B.secs.findIndex(s=>s.h==='후원단체'||s.h==='우리가 후원하는 곳들');
   let sup = si>=0 ? B.secs.splice(si,1)[0] : SUPPORT_SEC();
@@ -237,6 +242,7 @@ if(!(S.board.v>=4)){
   if(vi>=0) B.secs.splice(vi,0,sup); else B.secs.push(sup);
   if(B.title==='출석 · 헌금 · 섬김') B.title='출석 · 예물';
   B.v=4;
+  B.secs.forEach(s=>{ if(/예물|헌금/.test(s.h||'')) s.count=true; }); B.v=5;
 }
 if(S.next && Array.isArray(S.next.rows)) S.nboxes = [...MONTH_BOXES()];
 else if(!Array.isArray(S.nboxes)) S.nboxes = [PLAN_DEFAULT(), ...MONTH_BOXES()];
@@ -576,22 +582,19 @@ function sendingPages(it){
 function boardPages(){
   const B=S.board; const secs=(B.on===false?[]:(B.secs||[])).filter(s=>(s.rows||[]).some(r=>(r.k||'').trim()||(r.v||'').trim()) || (s.h||'').trim());
   const acc=theme().accent;
-  const LW = Math.max(3, ...secs.flatMap(s=>(s.rows||[]).map(r=>[...(r.k||'').trim()].length))) * 1.04 + .2;   // 항목 이름 칸 폭 (글자 수 기준)
-  const sec = (s, gap)=>`<div style="margin-bottom:calc(var(--fs)*${gap?2.6:0})">
-<div style="font-size:calc(var(--fs)*1.07);font-weight:800;color:${acc};padding-bottom:calc(var(--fs)*.3);border-bottom:1.5pt solid ${acc};margin-bottom:calc(var(--fs)*.55)">${esc(s.h||'')}</div>
-${(s.rows||[]).filter(r=>(r.k||'').trim()||(r.v||'').trim()).map(r=>`<div style="display:flex;gap:calc(var(--fs)*.7);margin-bottom:calc(var(--fs)*.3);line-height:1.5;word-break:keep-all">
-${(r.k||'').trim()?`<div style="flex:none;width:calc(var(--fs)*${LW.toFixed(2)});font-weight:700;white-space:nowrap">${esc(r.k)}</div>`:''}<div class="light" style="flex:1;min-width:0;text-wrap:balance">${nl(r.v||'')}</div></div>`).join('')}</div>`;
-  const b = (fs, list)=>P('', `<div class="dl" style="left:66pt;right:66pt;top:84pt;--fs:${fs}pt;font-size:var(--fs)">${list.map((s,i)=>sec(s, i<list.length-1)).join('')}</div>`);
+  const LW = Math.max(3, ...secs.filter(s=>!s.count).flatMap(s=>(s.rows||[]).map(r=>[...(r.k||'').trim()].length))) * 1.04 + .2;   // 항목 이름 칸 폭 (글자 수 기준)
+  const head = s=>`<div style="font-size:calc(var(--fs)*1.07);font-weight:800;color:${acc};padding-bottom:calc(var(--fs)*.3);border-bottom:1.5pt solid ${acc};margin-bottom:calc(var(--fs)*.55)">${esc(s.h||'')}</div>`;
+  const rowsOf = s=>(s.rows||[]).filter(r=>(r.k||'').trim()||(r.v||'').trim());
+  // 인원수 묶음(향기로운 예물)은 "약정헌금 4명 · 주일헌금 2명"처럼 한두 줄로
+  const countLine = s=>`<div style="line-height:1.6;word-break:keep-all;text-wrap:balance">${rowsOf(s).filter(r=>(r.v||'').trim()).map(r=>`<span style="white-space:nowrap"><b style="font-weight:700">${esc(r.k||'')}</b> <span class="light">${/^\d+$/.test(r.v.trim())?esc(r.v.trim())+'명':esc(r.v.trim())}</span></span>`).join('<span style="color:#bbb"> · </span>')}</div>`;
+  const listRows = s=>rowsOf(s).map(r=>`<div style="display:flex;gap:calc(var(--fs)*.7);margin-bottom:calc(var(--fs)*.3);line-height:1.5;word-break:keep-all">
+${(r.k||'').trim()?`<div style="flex:none;width:calc(var(--fs)*${LW.toFixed(2)});font-weight:700;white-space:nowrap">${esc(r.k)}</div>`:''}<div class="light" style="flex:1;min-width:0;text-wrap:balance">${nl(r.v||'')}</div></div>`).join('');
+  const sec = (s, gap)=>`<div style="margin-bottom:calc(var(--fs)*${gap?2.4:0})">${head(s)}${s.count?countLine(s):listRows(s)}</div>`;
+  const body = (fs, fill)=>`<div class="dl" style="left:66pt;right:66pt;top:84pt;--fs:${fs}pt;font-size:var(--fs)${fill?';height:848pt;display:flex;flex-direction:column;justify-content:space-between':''}">${secs.map((s,i)=>sec(s, !fill && i<secs.length-1)).join('')}</div>`;
   if(!secs.length) return [];
-  // 1쪽: 후원 앞까지 (출석·예물) / 2쪽: 후원하는 곳들부터 (후원·섬기는 이들). 쪽 제목 없음
-  let k=secs.findIndex(s=>/후원/.test(s.h||'')); if(k<0) k=secs.findIndex(s=>s.h==='섬기는 이들'); if(k<0) k=secs.length;
-  const groups=[secs.slice(0,k), secs.slice(k)].filter(g=>g.length);
-  const MAXFS=19;   // 글씨 크기 고정 (넘칠 때만 줄어듦), 두 쪽 같은 크기
-  const fs=Math.min(...groups.map(g=>fitFs(f=>b(f,g), MAXFS, 9)));
-  const pages=groups.map(g=>{ const html=b(fs,g); if(!g.some(s=>/후원/.test(s.h||'')||s.h==='섬기는 이들')) return html;
-    const cb=bottomOf(html)*72/96, room=932-cb; let w=230, lh=w*LOGO_V_RATIO; if(lh>room-30){ lh=room-30; w=lh/LOGO_V_RATIO; } if(lh<60) return html;   // 쪽 아래에 붙여 고정
-    return P('', `<div class="dl" style="left:66pt;right:66pt;top:84pt;--fs:${fs}pt;font-size:var(--fs)">${g.map((s,i)=>sec(s, i<g.length-1)).join('')}</div><div style="position:absolute;left:0;right:0;top:${(932-lh).toFixed(1)}pt;text-align:center"><img src="${LOGO_V}" alt="로뎀나무그늘교회" style="width:${w.toFixed(1)}pt;height:auto"></div>`); });
-  return pages;
+  // 한 쪽에 모두 (쪽 제목·로고 없음). 묶음 사이 여백을 늘려 쪽 아래까지 꽉 채움
+  const fs=fitFs(f=>P('', body(f,false)), 19, 9);
+  return [P('', body(fs, secs.length>1))];
 }
 const BUILDERS = {calling:callingPages, creed:creedPages, hymn:hymnPages, prayer:prayerPages, common:commonPages, reading:readingPages,
   praise:praisePages, songs:songsPages, sermon:sermonPages, sacrament:sacramentPages, offering:offeringPages, benediction:benedictionPages, news:newsPages, sending:sendingPages};
@@ -601,6 +604,7 @@ function allPages(){
   for(const it of IT()) if(it.on && it.id!=='sending' && BUILDERS[it.id]) for(const h of BUILDERS[it.id](it)) out.push({html:fin(h)});
   if(S.board) for(const h of boardPages()) out.push({html:fin(h)});
   const snd=IT().find(i=>i.id==='sending'); if(snd && snd.on) for(const h of sendingPages(snd)) out.push({html:fin(h)});
+  { const w=300, lh=w*LOGO_V_RATIO; out.push({html:`<div class="page"><img src="${LOGO_V}" alt="로뎀나무그늘교회" style="position:absolute;left:${((768-w)/2).toFixed(1)}pt;top:${(1024*0.56-lh/2).toFixed(1)}pt;width:${w}pt;height:auto"></div>`, raw:true}); }   // 맨 뒤 흰 쪽 로고
   return out;
 }
 
@@ -836,10 +840,10 @@ function buildForm(){
 
       s.rows.forEach((r,ri)=>{
         const k=mk('input',{type:'text','aria-label':'항목 이름',class:'bk'}); k.value=r.k||''; k.addEventListener('input',()=>{r.k=k.value;later();});
-        const v=mk('textarea',{rows:1,'aria-label':`${r.k||'항목'} 내용`,class:'bv',placeholder:'이름이나 내용 (Enter로 줄 바꿈)'}); v.value=r.v||''; v.addEventListener('input',()=>{r.v=v.value;grow(v);later();}); requestAnimationFrame(()=>grow(v));
+        const v = s.count ? mk('input',{type:'number',min:0,step:1,inputmode:'numeric','aria-label':`${r.k||'항목'} 인원`,class:'bv bnum',placeholder:'0'}) : mk('textarea',{rows:1,'aria-label':`${r.k||'항목'} 내용`,class:'bv',placeholder:'이름이나 내용 (Enter로 줄 바꿈)'}); v.value=r.v||''; v.addEventListener('input',()=>{r.v=v.value; if(!s.count) grow(v); later();}); if(!s.count) requestAnimationFrame(()=>grow(v));
         const up=mk('button',{class:'btn ghost',type:'button','aria-label':'위로',disabled:ri===0,onclick:()=>{ [s.rows[ri-1],s.rows[ri]]=[s.rows[ri],s.rows[ri-1]]; drawBoard(); later(); }},'↑');
         const x=mk('button',{class:'btn ghost',type:'button','aria-label':'줄 지우기',onclick:()=>{ s.rows.splice(ri,1); drawBoard(); later(); }},'×');
-        box.append(mk('div',{class:'brow'},k,v,up,x));
+        box.append(mk('div',{class:'brow'},k,...(s.count?[mk('span',{class:'bunit'},v,'명')]:[v]),up,x));
       });
       box.append(mk('button',{class:'btn ghost',type:'button',onclick:()=>{ s.rows.push({k:'',v:''}); drawBoard(); later(); const ks=box.parentNode.querySelectorAll('.bsec')[si].querySelectorAll('.bk'); ks[ks.length-1]?.focus(); }},'+ 줄 추가'));
       bw.append(box);
@@ -847,7 +851,7 @@ function buildForm(){
     bw.append(mk('button',{class:'btn ghost',type:'button',onclick:()=>{ B.secs.push({h:'새 묶음',rows:[{k:'',v:''}]}); drawBoard(); later(); }},'+ 묶음 추가'));
   };
   drawBoard();
-  panel.append(mk('section',{class:'sec'},mk('h2',{},'출석 · 헌금 · 섬김',mk('span',{},'소식 다음에 두 쪽으로 들어갑니다 (후원하는 곳들부터 둘째 쪽)')),
+  panel.append(mk('section',{class:'sec'},mk('h2',{},'출석 · 헌금 · 섬김',mk('span',{},'소식 다음에 한 쪽으로 들어갑니다')),
     check('주보에 넣기',()=>B.on,v=>B.on=v),
     bw,
     mk('p',{class:'hint'},'묶음 제목(예: 지난주 출석)과 항목 이름(예: 00조, 약정헌금, 조장)은 마음대로 바꿀 수 있습니다. 항목 이름을 비우면 내용이 한 줄 전체로 나옵니다. 내용이 비어 있는 줄은 주보에 나오지 않습니다. 글씨 크기는 고정이고, 넘칠 때만 자동으로 작아집니다. 프레젠테이션에는 들어가지 않습니다.')));
@@ -1134,7 +1138,7 @@ async function loadFonts(){
   try{ await document.fonts.ready; }catch(e){}
 }
 /* 글씨가 칸을 넘치면 그 장만 글씨를 조금씩 줄입니다 */
-function fitK(html, minK=0.5){
+function fitK(html, minK=0.36){
   if(html.indexOf('class="sl cover"')>=0) return html;
   mhost.innerHTML=html; const sl=mhost.firstElementChild, b=sl.querySelector('.body'); if(!b) return html;
   let k=1; while(k>minK && bodyOver(b, 0)){ k=+(k-0.03).toFixed(2); sl.style.setProperty('--k',k); }
@@ -1161,7 +1165,8 @@ async function allSlides(){
   await loadFonts();
   TRIM.offer = IMG.offer ? await trimWhite(IMG.offer) : null;
   const out=[{html:sCover(), sec:'표지'}];
-  for(const it of IT()) if(it.on && SL[it.id]) for(const h of SL[it.id](it)) out.push(typeof h==='string' ? {html:h, sec:it.label} : {html:h.fit?fitK(h.html,0.3):h.html, sec:h.sec});   // 글씨 줄이기는 소식에만
+  for(const it of IT()) if(it.on && SL[it.id]) for(const h of SL[it.id](it)) { const noFit = it.id==='reading' || it.id==='sacrament';   // 성경봉독·성찬은 글씨를 줄이지 않음
+    out.push(typeof h==='string' ? {html:noFit?h:fitK(h), sec:it.label} : {html:h.fit?fitK(h.html,0.3):(noFit?h.html:fitK(h.html)), sec:h.sec}); }
   mhost.innerHTML='';
   return out;
 }
@@ -1221,7 +1226,7 @@ function audStatus(){
 /* 청중 화면: 이 페이지를 다른 창(또는 프로젝터에 연결된 다른 컴퓨터)에서 열고 "청중 화면으로 쓰기" */
 const sleep = ms=>new Promise(r=>setTimeout(r,ms));
 function deckPayload(){
-  const keep=['mode','cover','special','season','seasonName','label','date','time','place','placeSub','bibleRef','bibleVer','bible','readMode','lastAll','news'];
+  const keep=['mode','cover','special','season','seasonName','label','date','time','place','placeSub','bibleRef','bibleVer','bible','readMode','lastAll','news','nboxes','bday'];   // 슬라이드를 만드는 데 쓰는 것 모두
   const o={}; keep.forEach(k=>o[k]=S[k]); if(S.mode==='praise') o.pitems=S.pitems; else o.items=S.items;
   return o;
 }
